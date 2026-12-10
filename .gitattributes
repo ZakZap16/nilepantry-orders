@@ -1,0 +1,13 @@
+# Normalise project text to LF in the repository.
+* text=auto eol=lf
+
+# The supplied requirement files must stay byte-for-byte identical to the originals.
+# Treat them as binary so Git never rewrites their line endings.
+FS-S1_starter_files/*.md   -text
+FS-S1_starter_files/*.json -text
+FS-S1_starter_files/*.txt  -text
+
+# Captured and rendered evidence must remain byte-exact.
+*.pcapng binary
+*.png    binary
+*.pdf    binary

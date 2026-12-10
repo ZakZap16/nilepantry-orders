@@ -1,0 +1,32 @@
+# --- Operating system files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor and IDE configuration ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Temporary files and local caches ---
+*.log
+*.tmp
+.cache/
+tmp/
+temp/
+__pycache__/
+*.py[cod]
+.venv/
+
+# --- Generated dependencies and archives ---
+node_modules/
+dist/
+build/
+*.zip
+
+# --- Required deliverables must never be ignored ---
+# Wireshark captures, the Postman collection, and the final PDF are graded evidence.
+!network/**/*.pcapng
+!postman/**/*.postman_collection.json
+!docs/*.pdf
