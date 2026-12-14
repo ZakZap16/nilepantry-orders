@@ -1,0 +1,10 @@
+HTTP status: 200
+DNS lookup: 0.012913s
+
+TCP connection: 0.075886s
+
+TLS handshake: 0.145709s
+
+First byte: 0.254448s
+
+Total time: 0.254513s
