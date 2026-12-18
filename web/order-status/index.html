@@ -1,68 +1,172 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>NilePantry - Order Status</title>
-		<link rel="stylesheet" href="styles.css" />
-	</head>
-	<body>
-		<a class="skip-link" href="#main-content">Skip to main content</a>
-		<header>
-			<h1>NilePantry</h1>
-			<p>Fresh groceries, delivered to your door.</p>
-		</header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track NilePantry order NP-MAA-29874 and view its delivery progress.">
+  <title>Order NP-MAA-29874 | NilePantry</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-		<main id="main-content">
-			<section class="order-info">
-				<h2>Track Your Order</h2>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <p class="brand-name">NilePantry</p>
+        <p>Fresh groceries, delivered to your door.</p>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#help">Help</a></li>
+          <li><a href="#order-details">My order</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-				<p>Order Number: <strong>NP-2026-001</strong></p>
-				<p>Order Status: <strong>Out for Delivery</strong></p>
-				<p>Estimated Delivery: <strong>Today, 5:00 PM - 6:00 PM</strong></p>
-			</section>
+  <main id="main-content" class="container">
+    <section class="order-info card" aria-labelledby="order-heading">
+      <p class="eyebrow">Order tracking</p>
+      <h1 id="order-heading">NP-MAA-29874</h1>
+      <p>Placed on <time datetime="2026-11-27T18:42">27 November 2026, 18:42</time></p>
+      <dl class="order-summary">
+        <div>
+          <dt>Current status</dt>
+          <dd><strong class="status-label">Out for delivery</strong></dd>
+        </div>
+        <div>
+          <dt>Estimated arrival</dt>
+          <dd><strong><time datetime="19:15">19:15</time></strong></dd>
+        </div>
+        <div>
+          <dt>Customer</dt>
+          <dd>Youssef</dd>
+        </div>
+      </dl>
+    </section>
 
-			<section class="order-progress">
-				<h2>Delivery Progress</h2>
+    <section class="order-progress card" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Delivery progress</h2>
+      <ol class="progress-list">
+        <li class="completed">
+          <span class="progress-step">
+            <strong>Order placed</strong>
+            <time datetime="2026-11-27T18:42">18:42</time>
+          </span>
+        </li>
+        <li class="completed">
+          <span class="progress-step">
+            <strong>Confirmed by the store</strong>
+            <time datetime="2026-11-27T18:44">18:44</time>
+          </span>
+        </li>
+        <li class="completed">
+          <span class="progress-step">
+            <strong>Being packed</strong>
+            <time datetime="2026-11-27T18:47">18:47</time>
+          </span>
+        </li>
+        <li class="current" aria-current="step">
+          <span class="progress-step">
+            <strong>Out for delivery</strong>
+            <time datetime="2026-11-27T18:58">18:58</time>
+            <span class="visually-hidden">Current order status.</span>
+          </span>
+        </li>
+        <li class="upcoming">
+          <span class="progress-step">
+            <strong>Delivered</strong>
+            <span>Pending</span>
+          </span>
+        </li>
+      </ol>
+    </section>
 
-				<ol class="progress-list">
-					<li class="completed">
-						<strong>Order Placed</strong>
-						<span>Your order has been received.</span>
-					</li>
+    <section id="order-details" class="items-section card" aria-labelledby="items-heading">
+      <h2 id="items-heading">Items in your order</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption>Order items and line totals in Egyptian pounds (EGP)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Line total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Full-cream milk 1 L</th><td>2</td><td>42.00 EGP</td><td>84.00 EGP</td></tr>
+            <tr><th scope="row">Baladi bread pack of 10</th><td>1</td><td>15.00 EGP</td><td>15.00 EGP</td></tr>
+            <tr><th scope="row">White eggs tray of 30</th><td>1</td><td>210.00 EGP</td><td>210.00 EGP</td></tr>
+            <tr><th scope="row">Tomatoes 1 kg</th><td>2</td><td>25.00 EGP</td><td>50.00 EGP</td></tr>
+            <tr><th scope="row">Basmati rice 1 kg</th><td>1</td><td>95.00 EGP</td><td>95.00 EGP</td></tr>
+            <tr><th scope="row">Roumy cheese 250 g</th><td>1</td><td>120.00 EGP</td><td>120.00 EGP</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="3">Subtotal</th><td>574.00 EGP</td></tr>
+            <tr><th scope="row" colspan="3">Delivery fee</th><td>20.00 EGP</td></tr>
+            <tr><th scope="row" colspan="3">Discount (WELCOME30)</th><td>−30.00 EGP</td></tr>
+            <tr><th scope="row" colspan="3">Total</th><td><strong>564.00 EGP</strong></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
 
-					<li class="completed">
-						<strong>Order Confirmed</strong>
-						<span>The store has confirmed your order.</span>
-					</li>
+    <section class="delivery-info card" aria-labelledby="delivery-heading">
+      <h2 id="delivery-heading">Delivery information</h2>
+      <dl>
+        <div><dt>Dark store</dt><dd>NilePantry Maadi (MAA)</dd></div>
+        <div><dt>Store address</dt><dd>Road 9, Maadi, Cairo</dd></div>
+        <div><dt>Delivery area</dt><dd>Degla, Maadi</dd></div>
+        <div><dt>Customer phone</dt><dd>010 **** 4417</dd></div>
+        <div><dt>Rider</dt><dd>Ahmed</dd></div>
+        <div><dt>Vehicle</dt><dd>Motorbike</dd></div>
+        <div><dt>Payment method</dt><dd>Cash on delivery</dd></div>
+      </dl>
+    </section>
 
-					<li class="completed">
-						<strong>Preparing Your Order</strong>
-						<span>Your groceries have been packed.</span>
-					</li>
+    <section id="help" class="help-section card" aria-labelledby="help-heading">
+      <h2 id="help-heading">Need help with your order?</h2>
+      <p>Send our support team a message and include your order details.</p>
+      <form action="#" method="get">
+        <div class="form-field">
+          <label for="order-number">Order number</label>
+          <input id="order-number" name="orderNumber" type="text" value="NP-MAA-29874" required>
+        </div>
+        <div class="form-field">
+          <label for="mobile-number">Mobile number</label>
+          <input id="mobile-number" name="mobileNumber" type="tel" inputmode="tel"
+                 autocomplete="tel" placeholder="Enter your mobile number" required>
+        </div>
+        <div class="form-field">
+          <label for="reason">Reason for contacting us</label>
+          <select id="reason" name="reason" required>
+            <option value="">Select a reason</option>
+            <option value="missing-item">Missing item</option>
+            <option value="wrong-item">Wrong item</option>
+            <option value="late-delivery">Late delivery</option>
+            <option value="payment-question">Payment question</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4"
+                    placeholder="Tell us how we can help..." required></textarea>
+        </div>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
 
-					<li class="current" aria-current="step">
-						<strong>Out for Delivery</strong>
-						<span>Your order is on its way to you.</span>
-					</li>
-
-					<li>
-						<strong>Delivered</strong>
-						<span>Your order will arrive soon.</span>
-					</li>
-				</ol>
-			</section>
-
-			<section class="delivery-info">
-				<h2>Delivery Information</h2>
-
-				<p>Delivery Area: Maadi, Cairo</p>
-				<p>Delivery Method: Home Delivery</p>
-			</section>
-		</main>
-
-		<footer>
-			<p>&copy; 2026 NilePantry. All rights reserved.</p>
-		</footer>
-	</body>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Need assistance? Email <a href="mailto:help@nilepantry.example">help@nilepantry.example</a>.</p>
+      <p>Support hours: Every day, 08:00–24:00.</p>
+      <p>&copy; 2026 NilePantry. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
 </html>
