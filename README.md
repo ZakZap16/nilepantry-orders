@@ -36,6 +36,7 @@ nilepantry-orders/
 │   ├── curl/
 │   └── wireshark/
 └── docs/
+    └── landscape_report.pdf
 ```
 
 ## Running locally
@@ -69,7 +70,7 @@ The page is a static prototype. The support form is not connected to a backend.
 
 ## Network architecture and testing
 
-The proposed architecture diagram is located in `network/landscape-diagram.png`.
+The proposed architecture diagram is located in `network/landscape-diagram.png`. It labels the protocol and port on each flow, maps the flows to the TCP/IP layers (Application, Transport, Internet and Link), and marks where TLS starts (client device) and ends (CDN edge and API load balancer).
 
 The `network/curl/` directory contains evidence of DNS lookup, request timing, GET, HEAD, POST, not-found responses and plain HTTP requests.
 
@@ -78,7 +79,7 @@ The `network/wireshark/` directory contains:
 - `https-to-api.pcapng`
 - `plain-http.pcapng`
 
-The captures demonstrate DNS resolution, TCP connection establishment, TLS negotiation and the difference between encrypted HTTPS and unencrypted HTTP traffic.
+The captures demonstrate DNS resolution, TCP connection establishment, TLS negotiation and the difference between encrypted HTTPS and unencrypted HTTP traffic. The plain HTTP capture contains the readable `GET / HTTP/1.1` request to port 80 only; the readable HTTP response is shown in the curl plain-HTTP output.
 
 The NilePantry `.example` hostnames represent proposed infrastructure rather than publicly deployed services.
 
