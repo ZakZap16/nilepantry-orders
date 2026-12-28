@@ -30,3 +30,5 @@ build/
 !network/**/*.pcapng
 !postman/**/*.postman_collection.json
 !docs/*.pdf
+
+Progress.md
