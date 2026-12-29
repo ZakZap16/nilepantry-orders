@@ -35,14 +35,15 @@ export class Catalogue {
 		return this.products.has(code);
 	}
 
-	priceOf(code: string): number {
+	productOf(code: string): Product {
 		const product = this.products.get(code);
-
 		if (product === undefined) {
 			throw new Error(`Unknown product code: ${code}`);
 		}
-
-		return product.pricePiastres;
+		return product;
+	}
+	priceOf(code: string): number {
+		return this.productOf(code).pricePiastres;
 	}
 }
 
