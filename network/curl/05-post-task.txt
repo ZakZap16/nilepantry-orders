@@ -1,0 +1,22 @@
+HTTP/1.1 201 Created
+Date: Sun, 13 Dec 2026 23:36:38 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 73
+Connection: keep-alive
+access-control-allow-credentials: true
+etag: W/"49-HPO3FQJBJz3YpCUzhoXOJ2ABwqs"
+strict-transport-security: max-age=15552000; includeSubDomains
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 100
+x-ratelimit-remaining: 99
+x-ratelimit-reset: 1797205001
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dKbD9HnClzfiJ%2BlA9L1ji6jZz5b%2F6UNF5nkdfp6UwKvKko4owxoZNEQgpQ3No%2BkAtIUFneYeZa11HICRuWwyb5p%2BXgCwHa7cv4lQaFppyenattDUrIgpJONefTNY%2F%2BVW"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a698cacb79a0edd7-MXP

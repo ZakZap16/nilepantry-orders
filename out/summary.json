@@ -1,0 +1,704 @@
+{
+  "generatedAt": "2026-12-29T14:58:40.845Z",
+  "inputFiles": [
+    "orders_DOK_2026-11-24.csv",
+    "orders_MAA_2026-11-24.csv",
+    "orders_NSR_2026-11-24.csv",
+    "orders_OCT_2026-11-24.csv"
+  ],
+  "totals": {
+    "linesRead": 365,
+    "linesAccepted": 303,
+    "linesRejected": 62,
+    "orders": 107,
+    "units": 484,
+    "revenueEgp": 30443.75
+  },
+  "rejectsByReason": {
+    "missing_field": 9,
+    "bad_date": 11,
+    "bad_phone": 8,
+    "bad_quantity": 8,
+    "bad_payment": 4,
+    "unknown_product": 9,
+    "duplicate_line": 11,
+    "too_many_lines": 2
+  },
+  "stores": [
+    {
+      "storeId": "DOK",
+      "file": "orders_DOK_2026-11-24.csv",
+      "linesRead": 84,
+      "linesAccepted": 67,
+      "linesRejected": 17,
+      "rejectsByReason": {
+        "missing_field": 3,
+        "bad_date": 3,
+        "bad_phone": 2,
+        "bad_quantity": 2,
+        "bad_payment": 1,
+        "unknown_product": 2,
+        "duplicate_line": 4,
+        "too_many_lines": 0
+      },
+      "orders": 30,
+      "units": 121,
+      "revenueEgp": 7855,
+      "firstOrderAt": "2026-11-24T09:02",
+      "lastOrderAt": "2026-11-24T22:08"
+    },
+    {
+      "storeId": "MAA",
+      "file": "orders_MAA_2026-11-24.csv",
+      "linesRead": 117,
+      "linesAccepted": 99,
+      "linesRejected": 18,
+      "rejectsByReason": {
+        "missing_field": 3,
+        "bad_date": 2,
+        "bad_phone": 2,
+        "bad_quantity": 2,
+        "bad_payment": 1,
+        "unknown_product": 3,
+        "duplicate_line": 3,
+        "too_many_lines": 2
+      },
+      "orders": 24,
+      "units": 151,
+      "revenueEgp": 9804.25,
+      "firstOrderAt": "2026-11-24T08:00",
+      "lastOrderAt": "2026-11-24T23:43"
+    },
+    {
+      "storeId": "NSR",
+      "file": "orders_NSR_2026-11-24.csv",
+      "linesRead": 98,
+      "linesAccepted": 83,
+      "linesRejected": 15,
+      "rejectsByReason": {
+        "missing_field": 2,
+        "bad_date": 4,
+        "bad_phone": 2,
+        "bad_quantity": 2,
+        "bad_payment": 1,
+        "unknown_product": 2,
+        "duplicate_line": 2,
+        "too_many_lines": 0
+      },
+      "orders": 32,
+      "units": 123,
+      "revenueEgp": 7428,
+      "firstOrderAt": "2026-11-24T08:21",
+      "lastOrderAt": "2026-11-24T23:25"
+    },
+    {
+      "storeId": "OCT",
+      "file": "orders_OCT_2026-11-24.csv",
+      "linesRead": 66,
+      "linesAccepted": 54,
+      "linesRejected": 12,
+      "rejectsByReason": {
+        "missing_field": 1,
+        "bad_date": 2,
+        "bad_phone": 2,
+        "bad_quantity": 2,
+        "bad_payment": 1,
+        "unknown_product": 2,
+        "duplicate_line": 2,
+        "too_many_lines": 0
+      },
+      "orders": 21,
+      "units": 89,
+      "revenueEgp": 5356.5,
+      "firstOrderAt": "2026-11-24T09:47",
+      "lastOrderAt": "2026-11-24T22:10"
+    }
+  ],
+  "products": [
+    {
+      "productCode": "NP-1041",
+      "name": "Laundry powder 2.5 kg",
+      "category": "Cleaning",
+      "units": 19,
+      "revenueEgp": 3591,
+      "unitsByStore": {
+        "DOK": 6,
+        "MAA": 8,
+        "NSR": 2,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1009",
+      "name": "White eggs tray of 30",
+      "category": "Dairy",
+      "units": 10,
+      "revenueEgp": 2100,
+      "unitsByStore": {
+        "DOK": 4,
+        "MAA": 5,
+        "NSR": 1,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1039",
+      "name": "Whole chicken 1.2 kg",
+      "category": "Meat and poultry",
+      "units": 10,
+      "revenueEgp": 1980,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 2,
+        "NSR": 4,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1027",
+      "name": "Sunflower oil 1.5 L",
+      "category": "Pantry",
+      "units": 14,
+      "revenueEgp": 1890,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 3,
+        "NSR": 6,
+        "OCT": 5
+      }
+    },
+    {
+      "productCode": "NP-1031",
+      "name": "Instant coffee 100 g",
+      "category": "Pantry",
+      "units": 9,
+      "revenueEgp": 1485,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 4,
+        "NSR": 3,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1007",
+      "name": "Butter 200 g",
+      "category": "Dairy",
+      "units": 15,
+      "revenueEgp": 1440,
+      "unitsByStore": {
+        "DOK": 8,
+        "MAA": 6,
+        "NSR": 1,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1030",
+      "name": "Black tea 100 bags",
+      "category": "Pantry",
+      "units": 16,
+      "revenueEgp": 1408,
+      "unitsByStore": {
+        "DOK": 6,
+        "MAA": 5,
+        "NSR": 3,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1038",
+      "name": "Minced beef 500 g",
+      "category": "Meat and poultry",
+      "units": 5,
+      "revenueEgp": 1050,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 0,
+        "NSR": 3,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1023",
+      "name": "Basmati rice 1 kg",
+      "category": "Pantry",
+      "units": 11,
+      "revenueEgp": 1045,
+      "unitsByStore": {
+        "DOK": 6,
+        "MAA": 5,
+        "NSR": 0,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1022",
+      "name": "Egyptian rice 1 kg",
+      "category": "Pantry",
+      "units": 26,
+      "revenueEgp": 936,
+      "unitsByStore": {
+        "DOK": 9,
+        "MAA": 8,
+        "NSR": 1,
+        "OCT": 8
+      }
+    },
+    {
+      "productCode": "NP-1034",
+      "name": "Orange juice 1 L",
+      "category": "Beverages",
+      "units": 18,
+      "revenueEgp": 828,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 6,
+        "NSR": 5,
+        "OCT": 5
+      }
+    },
+    {
+      "productCode": "NP-1040",
+      "name": "Dishwashing liquid 1 L",
+      "category": "Cleaning",
+      "units": 14,
+      "revenueEgp": 812,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 6,
+        "NSR": 6,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1005",
+      "name": "White cheese 500 g",
+      "category": "Dairy",
+      "units": 11,
+      "revenueEgp": 748,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 3,
+        "NSR": 8,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1037",
+      "name": "Chicken breast 1 kg",
+      "category": "Meat and poultry",
+      "units": 3,
+      "revenueEgp": 735,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 1,
+        "NSR": 0,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1044",
+      "name": "Dark chocolate bar 100 g",
+      "category": "Snacks",
+      "units": 14,
+      "revenueEgp": 731.5,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 4,
+        "NSR": 2,
+        "OCT": 7
+      }
+    },
+    {
+      "productCode": "NP-1029",
+      "name": "Tahini 300 g",
+      "category": "Pantry",
+      "units": 9,
+      "revenueEgp": 670.5,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 4,
+        "NSR": 2,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1025",
+      "name": "Yellow lentils 1 kg",
+      "category": "Pantry",
+      "units": 10,
+      "revenueEgp": 620,
+      "unitsByStore": {
+        "DOK": 7,
+        "MAA": 0,
+        "NSR": 1,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1006",
+      "name": "Roumy cheese 250 g",
+      "category": "Dairy",
+      "units": 5,
+      "revenueEgp": 600,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 3,
+        "NSR": 0,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1042",
+      "name": "Kitchen towels 2 rolls",
+      "category": "Cleaning",
+      "units": 13,
+      "revenueEgp": 539.5,
+      "unitsByStore": {
+        "DOK": 6,
+        "MAA": 5,
+        "NSR": 2,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1011",
+      "name": "White toast bread 600 g",
+      "category": "Bakery",
+      "units": 14,
+      "revenueEgp": 539,
+      "unitsByStore": {
+        "DOK": 5,
+        "MAA": 4,
+        "NSR": 2,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1002",
+      "name": "Skimmed milk 1 L",
+      "category": "Dairy",
+      "units": 12,
+      "revenueEgp": 534,
+      "unitsByStore": {
+        "DOK": 3,
+        "MAA": 0,
+        "NSR": 2,
+        "OCT": 7
+      }
+    },
+    {
+      "productCode": "NP-1045",
+      "name": "Roasted peanuts 250 g",
+      "category": "Snacks",
+      "units": 11,
+      "revenueEgp": 528,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 7,
+        "NSR": 0,
+        "OCT": 4
+      }
+    },
+    {
+      "productCode": "NP-1017",
+      "name": "Cucumbers 1 kg",
+      "category": "Produce",
+      "units": 17,
+      "revenueEgp": 510,
+      "unitsByStore": {
+        "DOK": 5,
+        "MAA": 3,
+        "NSR": 6,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1013",
+      "name": "Plain croissant pack of 4",
+      "category": "Bakery",
+      "units": 7,
+      "revenueEgp": 448,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 0,
+        "NSR": 5,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1036",
+      "name": "Hibiscus drink 1 L",
+      "category": "Beverages",
+      "units": 13,
+      "revenueEgp": 416,
+      "unitsByStore": {
+        "DOK": 8,
+        "MAA": 1,
+        "NSR": 3,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1033",
+      "name": "Mineral water 6 x 1.5 L",
+      "category": "Beverages",
+      "units": 7,
+      "revenueEgp": 378,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 2,
+        "NSR": 3,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1018",
+      "name": "Bananas 1 kg",
+      "category": "Produce",
+      "units": 8,
+      "revenueEgp": 360,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 3,
+        "NSR": 3,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1010",
+      "name": "Fino bread pack of 5",
+      "category": "Bakery",
+      "units": 16,
+      "revenueEgp": 352,
+      "unitsByStore": {
+        "DOK": 4,
+        "MAA": 3,
+        "NSR": 5,
+        "OCT": 4
+      }
+    },
+    {
+      "productCode": "NP-1019",
+      "name": "Oranges 1 kg",
+      "category": "Produce",
+      "units": 12,
+      "revenueEgp": 345,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 5,
+        "NSR": 5,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1008",
+      "name": "Labneh 250 g",
+      "category": "Dairy",
+      "units": 7,
+      "revenueEgp": 344.75,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 1,
+        "NSR": 4,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1020",
+      "name": "Lemons 500 g",
+      "category": "Produce",
+      "units": 19,
+      "revenueEgp": 327.75,
+      "unitsByStore": {
+        "DOK": 8,
+        "MAA": 7,
+        "NSR": 1,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1015",
+      "name": "Potatoes 1 kg",
+      "category": "Produce",
+      "units": 12,
+      "revenueEgp": 258,
+      "unitsByStore": {
+        "DOK": 7,
+        "MAA": 4,
+        "NSR": 0,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1001",
+      "name": "Full-cream milk 1 L",
+      "category": "Dairy",
+      "units": 6,
+      "revenueEgp": 252,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 0,
+        "NSR": 3,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1016",
+      "name": "Red onions 1 kg",
+      "category": "Produce",
+      "units": 12,
+      "revenueEgp": 216,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 3,
+        "NSR": 5,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1028",
+      "name": "White sugar 1 kg",
+      "category": "Pantry",
+      "units": 5,
+      "revenueEgp": 185,
+      "unitsByStore": {
+        "DOK": 2,
+        "MAA": 2,
+        "NSR": 0,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1035",
+      "name": "Cola can 330 ml",
+      "category": "Beverages",
+      "units": 11,
+      "revenueEgp": 184.25,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 7,
+        "NSR": 2,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1014",
+      "name": "Tomatoes 1 kg",
+      "category": "Produce",
+      "units": 7,
+      "revenueEgp": 175,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 1,
+        "NSR": 5,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1024",
+      "name": "Penne pasta 400 g",
+      "category": "Pantry",
+      "units": 8,
+      "revenueEgp": 156,
+      "unitsByStore": {
+        "DOK": 3,
+        "MAA": 2,
+        "NSR": 1,
+        "OCT": 2
+      }
+    },
+    {
+      "productCode": "NP-1021",
+      "name": "Fresh molokhia 400 g",
+      "category": "Produce",
+      "units": 6,
+      "revenueEgp": 138,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 1,
+        "NSR": 5,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1012",
+      "name": "Baladi bread pack of 10",
+      "category": "Bakery",
+      "units": 9,
+      "revenueEgp": 135,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 3,
+        "NSR": 5,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1043",
+      "name": "Potato chips 75 g",
+      "category": "Snacks",
+      "units": 9,
+      "revenueEgp": 135,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 5,
+        "NSR": 0,
+        "OCT": 4
+      }
+    },
+    {
+      "productCode": "NP-1004",
+      "name": "Greek yoghurt 170 g",
+      "category": "Dairy",
+      "units": 4,
+      "revenueEgp": 110,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 0,
+        "NSR": 0,
+        "OCT": 3
+      }
+    },
+    {
+      "productCode": "NP-1032",
+      "name": "Mineral water 1.5 L",
+      "category": "Beverages",
+      "units": 10,
+      "revenueEgp": 95,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 4,
+        "NSR": 4,
+        "OCT": 1
+      }
+    },
+    {
+      "productCode": "NP-1003",
+      "name": "Plain yoghurt 105 g",
+      "category": "Dairy",
+      "units": 8,
+      "revenueEgp": 70,
+      "unitsByStore": {
+        "DOK": 0,
+        "MAA": 5,
+        "NSR": 3,
+        "OCT": 0
+      }
+    },
+    {
+      "productCode": "NP-1026",
+      "name": "Fava beans can 400 g",
+      "category": "Pantry",
+      "units": 2,
+      "revenueEgp": 42.5,
+      "unitsByStore": {
+        "DOK": 1,
+        "MAA": 0,
+        "NSR": 1,
+        "OCT": 0
+      }
+    }
+  ]
+}

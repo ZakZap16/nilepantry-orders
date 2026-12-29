@@ -1,0 +1,22 @@
+HTTP/1.1 404 Not Found
+Date: Sun, 13 Dec 2026 23:31:24 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 43
+Connection: keep-alive
+access-control-allow-credentials: true
+etag: W/"2b-EaD5yohCKJUF2twNLmtpdMHe8UY"
+strict-transport-security: max-age=15552000; includeSubDomains
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: SAMEORIGIN
+x-ratelimit-limit: 100
+x-ratelimit-remaining: 99
+x-ratelimit-reset: 1797204691
+x-xss-protection: 1; mode=block
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=c3CJuLHNUL5%2B2e5cGapQD%2FtGrv6GldEh%2Fl2dmJbZoDkn%2F2OgWx0CgzgQQ9TFvqyw6aAtSfG%2BlWcV5xXWFgmaeeO6SPPPCFzAS0utaT8QoFU%2FOi3oFAJIhZMen2%2FDIuKB"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a698c31b78040e97-MXP
