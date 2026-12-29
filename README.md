@@ -124,3 +124,192 @@ The accompanying eight-page Sprint 1 report documents the network landscape, cur
 ## AI-use disclosure
 
 AI assistance was used for project guidance, drafting and refining documentation, reviewing HTML and CSS code, and assisting with the GitHub Pages deployment workflow. The project also includes manually collected testing evidence, browser screenshots and validation results.
+
+# Sprint 2 --- Order File Processor
+
+Sprint 2 adds a strict TypeScript command-line tool that processes NilePantry order CSV files. It cleans and validates each order line, rejects bad lines with one reason, aggregates accepted sales, and writes `out/summary.json` and `out/rejects.csv`.
+
+The Sprint 1 static page and GitHub Pages workflow are unchanged.
+
+## Sprint 2 structure
+
+```text
+src/cli/
+├── types.ts
+├── csv.ts
+├── dates.ts
+├── catalogue.ts
+├── order-validator.ts
+├── summary-builder.ts
+└── index.ts
+tests/cli/
+├── csv.test.ts
+├── dates.test.ts
+├── catalogue.test.ts
+├── order-validator.test.ts
+├── summary-builder.test.ts
+├── end-to-end.test.ts
+└── fixtures/
+    ├── products.csv
+    ├── orders_DOK_2026-11-24.csv
+    └── orders_OCT_2026-11-24.csv
+data/
+├── products.csv
+├── orders_DOK_2026-11-24.csv
+├── orders_MAA_2026-11-24.csv
+├── orders_NSR_2026-11-24.csv
+└── orders_OCT_2026-11-24.csv
+out/
+├── summary.json
+└── rejects.csv
+```
+
+## Sprint 2 commands
+
+Install dependencies and build:
+
+```powershell
+npm install
+npm run build
+```
+
+Run with the default input and output folders (`--input data --out out`):
+
+```powershell
+npm run orders
+```
+
+Run directly with custom folders:
+
+```powershell
+node dist/cli/index.js --input data --out out
+node dist/cli/index.js --input path\to\input --out path\to\output
+```
+
+The CLI also accepts `--input=path` and `--out=path`.
+
+Run tests and coverage:
+
+```powershell
+npm test
+npx jest --coverage
+```
+
+Exit codes:
+- `0` when processing finishes. Rejected lines are normal output, not a failed run.
+- `1` with a one-line error and no stack trace when the input folder is missing, `products.csv` is missing, or no `orders_*.csv` files exist.
+
+## Input and output
+
+Input files:
+- `products.csv`: `product_code,name,category,unit,price_egp`.
+- `orders_<STORE>_<YYYY-MM-DD>.csv`: `order_id,store_id,ordered_at,customer_area,customer_phone,product_code,quantity,payment_method`.
+
+The store code for every line comes from the order file name, not from the row `store_id`.
+
+The tool cleans input before validation:
+- Removes a UTF-8 BOM.
+- Splits lines on LF and CRLF.
+- Skips blank or whitespace-only lines while keeping physical line numbers.
+- Trims header names and values.
+- Reads columns by header name, so reordered columns work.
+- Treats missing trailing values as empty strings.
+
+Validation checks run in this fixed order, and the first failure gives the only reason:
+
+1. `missing_field`
+2. `bad_date`
+3. `bad_phone`
+4. `bad_quantity`
+5. `bad_payment`
+6. `unknown_product`
+7. `duplicate_line`
+8. `too_many_lines`
+
+Accepted dates use Cairo local time and one of two strict formats:
+- `YYYY-MM-DD HH:mm` or `YYYY-MM-DDTHH:mm`, with optional `:ss`.
+- `DD/MM/YYYY HH:mm`.
+
+Normalised dates use `YYYY-MM-DDTHH:mm`. Impossible dates such as 31 November are rejected rather than being rolled over by JavaScript `Date`.
+
+Outputs:
+- `out/summary.json`: pretty-printed with 2 spaces. Contains run metadata, totals, all 8 reject reason counts, store summaries, and products with at least one accepted unit.
+- `out/rejects.csv`: columns `file,line,order_id,product_code,reason`, sorted by file A-Z then line number.
+
+## Privacy
+
+Customer phone numbers are used only for the `bad_phone` check. They are not part of accepted `OrderLine` or `Reject` output shapes and never appear in `summary.json`, `rejects.csv`, or the console report.
+
+## Results for the 24 November 2026 files
+
+The generated outputs match `FS-S2_starter_files/expected_counts.md` exactly, except for the dynamic `generatedAt` timestamp.
+
+### Store totals
+
+| Store | File | Lines read | Accepted | Rejected | Orders | Units | Revenue EGP | First order | Last order |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|---|
+| DOK | orders_DOK_2026-11-24.csv | 84 | 67 | 17 | 30 | 121 | 7855.00 | 2026-11-24T09:02 | 2026-11-24T22:08 |
+| MAA | orders_MAA_2026-11-24.csv | 117 | 99 | 18 | 24 | 151 | 9804.25 | 2026-11-24T08:00 | 2026-11-24T23:43 |
+| NSR | orders_NSR_2026-11-24.csv | 98 | 83 | 15 | 32 | 123 | 7428.00 | 2026-11-24T08:21 | 2026-11-24T23:25 |
+| OCT | orders_OCT_2026-11-24.csv | 66 | 54 | 12 | 21 | 89 | 5356.50 | 2026-11-24T09:47 | 2026-11-24T22:10 |
+| **All** | **4 files** | **365** | **303** | **62** | **107** | **484** | **30443.75** | - | - |
+
+### Rejected lines by reason
+
+| Store | missing_field | bad_date | bad_phone | bad_quantity | bad_payment | unknown_product | duplicate_line | too_many_lines | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DOK | 3 | 3 | 2 | 2 | 1 | 2 | 4 | 0 | 17 |
+| MAA | 3 | 2 | 2 | 2 | 1 | 3 | 3 | 2 | 18 |
+| NSR | 2 | 4 | 2 | 2 | 1 | 2 | 2 | 0 | 15 |
+| OCT | 1 | 2 | 2 | 2 | 1 | 2 | 2 | 0 | 12 |
+| **All** | **9** | **11** | **8** | **8** | **4** | **9** | **11** | **2** | **62** |
+
+Products with at least one accepted unit: **45 of 45**.
+
+### Top 5 products by revenue
+
+| Rank | Product code | Name | Units | Revenue EGP | Units by store (DOK, MAA, NSR, OCT) |
+|---:|---|---|---:|---:|---|
+| 1 | NP-1041 | Laundry powder 2.5 kg | 19 | 3591.00 | 6, 8, 2, 3 |
+| 2 | NP-1009 | White eggs tray of 30 | 10 | 2100.00 | 4, 5, 1, 0 |
+| 3 | NP-1039 | Whole chicken 1.2 kg | 10 | 1980.00 | 1, 2, 4, 3 |
+| 4 | NP-1027 | Sunflower oil 1.5 L | 14 | 1890.00 | 0, 3, 6, 5 |
+| 5 | NP-1031 | Instant coffee 100 g | 9 | 1485.00 | 0, 4, 3, 2 |
+
+## Design decisions
+
+- **No CSV or date libraries:** CSV reading and strict date validation are implemented locally to control BOM handling, line numbering, trimming, header-based reading, and calendar validation.
+- **All money in integer piastres:** prices are parsed as whole piastres. Revenue is accumulated as integers and divided by 100 only when output is built, avoiding floating-point drift.
+- **Per-file validator state:** each order file gets a fresh `OrderValidator`. Duplicate pairs and 30-line counters therefore never leak between stores.
+- **Accepted lines only update state:** rejected lines do not reserve duplicate pairs and do not count toward the 30-line limit.
+- **Header-name parsing:** reordered files such as the OCT export work without positional assumptions.
+- **Async filesystem only:** production code uses `node:fs/promises`. Order files are read in parallel with `Promise.all`, with one validator per file.
+- **Deterministic sorting:** files, stores, products, rejects, and console counts use explicit string comparison and numeric ordering, independent of machine locale.
+- **Privacy by type shape:** phone numbers are validated but never stored in `OrderLine`, `Reject`, `Summary`, or report structures.
+- **Test layers:** unit tests cover CSV cleaning, dates, catalogue parsing, validation priority, duplicate and 30-line rules, and summary aggregation. An end-to-end test spawns the built CLI against a 15-line fixture set and checks both successful output and the three exit-code-1 failure cases.
+
+## Test coverage
+
+Coverage command:
+
+```powershell
+npx jest --coverage
+```
+
+Result: **6 test suites passed, 111 tests passed**.
+
+| File | Statements | Branches | Functions | Lines |
+|---|---:|---:|---:|---:|
+| All measured files | 99.12% | 86.90% | 100.00% | 99.09% |
+| `catalogue.ts` | 95.83% | 50.00% | 100.00% | 95.83% |
+| `csv.ts` | 100.00% | 100.00% | 100.00% | 100.00% |
+| `dates.ts` | 100.00% | 100.00% | 100.00% | 100.00% |
+| `order-validator.ts` | 100.00% | 94.73% | 100.00% | 100.00% |
+| `summary-builder.ts` | 98.66% | 83.33% | 100.00% | 98.66% |
+| `types.ts` | 100.00% | 100.00% | 100.00% | 100.00% |
+
+Line coverage is **99.09%**, above the required minimum of 70%. `src/cli/index.ts` is exercised by the end-to-end test through a child process, so Jest does not include it in the in-process coverage table.
+
+## Sprint 2 AI-use disclosure
+
+AI assistance was used for implementation guidance, code review, test design, and documentation drafting. The project was built, tested, and verified locally, including the end-to-end CLI test, real input-file results, coverage run, privacy checks, and generated output inspection.

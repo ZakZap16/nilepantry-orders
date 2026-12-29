@@ -32,3 +32,4 @@ build/
 !docs/*.pdf
 
 Progress.md
+coverage
