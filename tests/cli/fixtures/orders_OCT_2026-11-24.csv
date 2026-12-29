@@ -1,0 +1,8 @@
+product_code, order_id, ordered_at, customer_area, customer_phone, store_id, quantity, payment_method
+NP-1009, NP-OCT-1, 24/11/2026 10:00, Maadi, 01012345678, OCT, 1, wallet
+
+NP-1008, NP-OCT-1, 24/11/2026 10:30, Maadi, 01012345678, OCT, 2, card
+NP-1001, NP-OCT-2, 24/11/2026 11:00, Maadi, 01012345678, OCT, 1, cash
+NP-1001, NP-OCT-2, 24/11/2026 11:15, Maadi, 01012345678, OCT, 1, cash
+, NP-OCT-3, 24/11/2026 11:45, Maadi, 01012345678, OCT, 2, card
+NP-1003, NP-OCT-3, 24/11/2026 12:00, Maadi, 01012345678, OCT, 4, wallet
